@@ -6,7 +6,9 @@
 
 - Python virtual environment at project root: `.venv`
 - Dependencies from `requirements.txt`
-- Command shim: `check_network_speed`
+- Command shims:
+  - `check_network_speed`
+  - `markdown_reader`
 
 ## Where It Installs Command Shims
 
@@ -37,11 +39,26 @@ python3 installer/install.py --dry-run
 python3 installer/install.py
 ```
 
+On Windows:
+
+```powershell
+py installer\install.py
+```
+
 ## Optional Flags
 
 - `--skip-venv`: do not create/update `.venv`
 - `--skip-path-update`: do not modify shell PATH bootstrap
 - `--dry-run`: print actions without writing files
+
+## Installed Command Examples
+
+```bash
+check_network_speed --help
+markdown_reader
+```
+
+On Windows, the installer writes `.cmd` shims so the same commands are available from PowerShell after opening a new session.
 
 ## Legacy Cleanup
 

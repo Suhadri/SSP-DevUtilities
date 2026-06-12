@@ -7,6 +7,7 @@ Cross-platform utility project for Codex/Cline users.
 Current scope (intentionally minimal):
 
 - `check_network_speed`: passive network monitor with optional active speed-test mode.
+- `markdown_reader`: lightweight GUI Markdown reader with DOCX/PDF export.
 
 Supported OS:
 
@@ -23,6 +24,7 @@ utility-hub/
     README.md
   tools/
     network_speed_monitor.py
+    markdown_reader.py
   requirements.txt
   install.sh
   install.ps1
@@ -50,6 +52,7 @@ utility-hub/
 
 ```bash
 check_network_speed --help
+markdown_reader
 ```
 
 5. If command is not found, open a new shell and run:
@@ -74,13 +77,14 @@ Confirm one of the installer target bin directories is present.
 
 ```powershell
 check_network_speed --help
+markdown_reader
 ```
 
 ## What Installer Does
 
 - Creates project virtual environment (`.venv`).
 - Installs dependencies from `requirements.txt`.
-- Registers direct command shim for `check_network_speed`.
+- Registers direct command shims for `check_network_speed` and `markdown_reader`.
 - Installs shim into user-accessible bin locations, including Codex/Cline bins where available.
 - Updates PATH bootstrap (best effort) for primary user bin.
 - Removes legacy utility shims from earlier project versions (`perf_report_init`, `perf_mcp_setup`) where writable.
@@ -93,6 +97,30 @@ python3 installer/install.py --dry-run
 ```
 
 ## Usage
+
+### Markdown Reader
+
+Launch the GUI:
+
+```bash
+markdown_reader
+```
+
+On Windows PowerShell:
+
+```powershell
+markdown_reader
+```
+
+The app includes:
+
+- macOS native menu bar `File > Open`
+- in-window `File > Open`
+- visible `Open`, `Export DOCX`, and `Export PDF` controls
+- formatted preview for common Markdown structures
+- local DOCX/PDF export
+
+The reader uses the installer-managed Python virtual environment and Qt runtime, so it does not depend on platform-specific Tk behavior.
 
 ### Passive mode (default)
 
@@ -182,7 +210,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 ## Uninstall (Manual)
 
-1. Remove `check_network_speed` shim from user/Codex/Cline bin directories.
+1. Remove `check_network_speed` and `markdown_reader` shims from user/Codex/Cline bin directories.
 2. Remove `.venv` in project root.
 
 ## GitHub Remote

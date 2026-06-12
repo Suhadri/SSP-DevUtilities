@@ -14,6 +14,7 @@ VENV_DIR = PROJECT_ROOT / ".venv"
 
 COMMANDS = {
     "check_network_speed": TOOLS_DIR / "network_speed_monitor.py",
+    "markdown_reader": TOOLS_DIR / "markdown_reader.py",
 }
 
 # Remove previously-installed commands from earlier multi-tool iterations.
@@ -96,7 +97,8 @@ def install_commands(bin_dirs: list[Path], dry_run: bool = False) -> list[Path]:
     for bin_dir in bin_dirs:
         if dry_run:
             suffix = ".cmd" if is_windows else ""
-            created.append(bin_dir / f"check_network_speed{suffix}")
+            for command in COMMANDS:
+                created.append(bin_dir / f"{command}{suffix}")
             continue
 
         try:
@@ -108,15 +110,16 @@ def install_commands(bin_dirs: list[Path], dry_run: bool = False) -> list[Path]:
         remove_legacy_shims(bin_dir, is_windows)
 
         try:
-            if is_windows:
-                shim = bin_dir / "check_network_speed.cmd"
-                write_windows_shim(shim, COMMANDS["check_network_speed"], py)
-            else:
-                shim = bin_dir / "check_network_speed"
-                write_unix_shim(shim, COMMANDS["check_network_speed"], py)
-            created.append(shim)
+            for command, target_script in COMMANDS.items():
+                if is_windows:
+                    shim = bin_dir / f"{command}.cmd"
+                    write_windows_shim(shim, target_script, py)
+                else:
+                    shim = bin_dir / command
+                    write_unix_shim(shim, target_script, py)
+                created.append(shim)
         except PermissionError:
-            print(f"[warn] Skipping non-writable shim target: {bin_dir / 'check_network_speed'}")
+            print(f"[warn] Skipping non-writable shim target directory: {bin_dir}")
             continue
 
     return created
@@ -182,12 +185,14 @@ def main() -> int:
         print(f"  - {c}")
 
     print("\nCommands available after opening a new shell:")
-    print("  check_network_speed")
+    for command in COMMANDS:
+        print(f"  {command}")
 
     print("\nExamples:")
     print("  check_network_speed")
     print("  check_network_speed --network-source wifi --samples 2 --interval-seconds 2")
     print("  check_network_speed --mode active --samples 1 --interval-seconds 2")
+    print("  markdown_reader")
 
     return 0
 
