@@ -10,8 +10,8 @@
 
 ## Review
 - Command shim points to:
-  - `/Users/suhpaul/Documents/Personal/SSP-DevUtilities/.venv/bin/python`
-  - `/Users/suhpaul/Documents/Personal/SSP-DevUtilities/tools/network_speed_monitor.py`
+  - `/Users/ssp/Documents/Personal/SSP-DevUtilities/.venv/bin/python`
+  - `/Users/ssp/Documents/Personal/SSP-DevUtilities/tools/network_speed_monitor.py`
 - Functional check executed:
   - `check_network_speed --interval-seconds 2 --samples 1 --mode passive --log-file /tmp/ssp_devutilities_speed.csv`
 - Installer directory contains implementation and documentation:
