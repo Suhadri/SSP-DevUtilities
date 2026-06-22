@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.understand-anything/
+*.log
+.env

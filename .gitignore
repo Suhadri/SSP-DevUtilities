@@ -19,6 +19,11 @@ Thumbs.db
 *.log
 *.csv
 
+# Node.js artifacts
+node_modules/
+.understand-anything/
+.env
+
 # Build artifacts
 dist/
 build/

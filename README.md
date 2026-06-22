@@ -4,16 +4,15 @@ Repository: `https://github.com/Suhadri/SSP-DevUtilities.git`
 
 Cross-platform utility project for Codex/Cline users.
 
-Current scope (intentionally minimal):
+## Tools
 
-- `check_network_speed`: passive network monitor with optional active speed-test mode.
-- `markdown_reader`: lightweight GUI Markdown reader with DOCX/PDF export.
+| Command | Description | Language |
+|---------|-------------|----------|
+| `check_network_speed` | Passive/active network speed monitor | Python |
+| `markdown_reader` | Lightweight GUI Markdown reader with DOCX/PDF export | Python |
+| `understand-anything` | Local codebase knowledge graph (parse + visualize + MCP) | Node.js/TypeScript |
 
-Supported OS:
-
-- macOS
-- Linux
-- Windows
+Supported OS: macOS, Linux, Windows
 
 ## Project Layout
 
@@ -25,9 +24,15 @@ utility-hub/
   tools/
     network_speed_monitor.py
     markdown_reader.py
+    understand_anything.py          # CLI wrapper (auto-installs Node.js)
+    understand-anything/
+      src/
+      package.json
+      README.md
   requirements.txt
   install.sh
   install.ps1
+  .gitignore
   README.md
   CONTRIBUTING.md
 ```
@@ -35,171 +40,115 @@ utility-hub/
 ## Prerequisites
 
 - Python 3.10+
+- `understand-anything` auto-installs Node.js if missing (no manual step needed)
 
-## Install (Step by Step)
+## Install
 
 ### macOS/Linux
-
-1. Open terminal in project root.
-2. Run installer:
 
 ```bash
 ./install.sh
 ```
 
-3. Open a new terminal.
-4. Verify command:
+Open a new terminal, then verify:
 
 ```bash
 check_network_speed --help
-markdown_reader
+markdown_reader --help
+understand-anything --help
 ```
-
-5. If command is not found, open a new shell and run:
-
-```bash
-echo $PATH
-```
-
-Confirm one of the installer target bin directories is present.
 
 ### Windows (PowerShell)
 
-1. Open PowerShell in project root.
-2. Run installer:
-
 ```powershell
-./install.ps1
+.\install.ps1
 ```
 
-3. Open a new PowerShell session.
-4. Verify command:
+Open a new PowerShell session, then verify:
 
 ```powershell
 check_network_speed --help
-markdown_reader
+markdown_reader --help
+understand-anything --help
 ```
 
-## What Installer Does
-
-- Creates project virtual environment (`.venv`).
-- Installs dependencies from `requirements.txt`.
-- Registers direct command shims for `check_network_speed` and `markdown_reader`.
-- Installs shim into user-accessible bin locations, including Codex/Cline bins where available.
-- Updates PATH bootstrap (best effort) for primary user bin.
-- Removes legacy utility shims from earlier project versions (`perf_report_init`, `perf_mcp_setup`) where writable.
-- See detailed installer notes: `installer/README.md`
-
-Run dry-run:
+### Dry Run
 
 ```bash
 python3 installer/install.py --dry-run
 ```
 
-## Usage
+## What Installer Does
 
-### Markdown Reader
+- Creates project virtual environment (`.venv`)
+- Installs Python dependencies from `requirements.txt`
+- Registers command shims for all tools in user-accessible bin directories
+- Updates PATH bootstrap (best effort)
+- Removes legacy shims from earlier versions
 
-Launch the GUI:
+## Tool Usage
 
-```bash
-markdown_reader
-```
+### check_network_speed
 
-On Windows PowerShell:
-
-```powershell
-markdown_reader
-```
-
-The app includes:
-
-- macOS native menu bar `File > Open`
-- in-window `File > Open`
-- visible `Open`, `Export DOCX`, and `Export PDF` controls
-- formatted preview for common Markdown structures
-- local DOCX/PDF export
-
-The reader uses the installer-managed Python virtual environment and Qt runtime, so it does not depend on platform-specific Tk behavior.
-
-### Passive mode (default)
-
-Quick one-shot check:
+Passive network monitor with optional active speed-test mode.
 
 ```bash
-check_network_speed --interval-seconds 2 --samples 1
-```
-
-Default long-running monitor (every 120s):
-
-```bash
+# Default long-running monitor (every 120s)
 check_network_speed
-```
 
-Sample output includes:
+# Quick one-shot check
+check_network_speed --interval-seconds 2 --samples 1
 
-- `Mode` (`passive` or `active`)
-- `Network source` selection
-- download/upload Mbps
-- cumulative bytes sent/received
+# Active mode (generates traffic via speedtest-cli)
+check_network_speed --mode active --samples 1
 
-Wi-Fi only:
-
-```bash
+# Wi-Fi only
 check_network_speed --network-source wifi
 ```
 
-Ethernet only:
+### markdown_reader
+
+Lightweight GUI Markdown reader with DOCX/PDF export.
 
 ```bash
-check_network_speed --network-source ethernet
+markdown_reader
 ```
 
-Specific interface:
+Features: native menu bar, in-window file open, formatted preview, local DOCX/PDF export.
+
+### understand-anything
+
+Parses TypeScript, JavaScript, Python, Rust, and Go projects into an interactive dependency graph. Starts a web dashboard at `http://localhost:3001`.
 
 ```bash
-check_network_speed --interface-name en0
+# Parse and start web UI
+understand-anything /path/to/project --parse
+
+# Custom port
+understand-anything /path/to/project --parse --port 4000
+
+# MCP server for AI agent integration (Claude Code, Cursor, Codex)
+understand-anything /path/to/project --mcp
 ```
 
-### Active mode (optional, generates traffic)
+The first run auto-installs Node.js v22.14.0, installs npm dependencies, and builds the frontend automatically.
 
-```bash
-check_network_speed --mode active --samples 1 --interval-seconds 2
-```
+**MCP Tools** (available when using `--mcp`): `query`, `explain`, `list_nodes`, `list_edges`, `graph_summary`, `list_domains`
 
-Active mode details:
-
-- Uses `speedtest-cli` to generate download/upload probes against speedtest servers.
-- Expected to consume noticeable bandwidth during active samples.
-- Keep default `passive` mode for non-intrusive monitoring.
-
-### Cleanup guardrails (optional)
-
-```bash
-check_network_speed \
-  --cleanup-dir "/path/to/temp_dir" \
-  --cleanup-every-samples 15 \
-  --cleanup-max-age-hours 24 \
-  --cleanup-max-total-mb 1024
-```
+See `tools/understand-anything/README.md` for full documentation.
 
 ## Codex/Cline Integration Notes
 
-- Command is installed as a direct shell command for terminal-based execution.
-- Codex can run this command directly when asked (for example: “check my network speed”).
-- Cline can run the same command from terminal tasks.
+- All commands are installed as direct shell commands for terminal-based execution.
+- Codex/Cline can run any command directly (e.g. "check my network speed", "analyze this project").
+- `understand-anything --mcp` provides MCP tools for deeper agent integration.
 
-## Contribution Workflow
+## Uninstall (Manual)
 
-1. Fork repo.
-2. Create feature branch.
-3. Make changes with docs.
-4. Run manual verification for changed behavior.
-5. Open PR with:
-- problem statement
-- approach
-- test/verification evidence
-- platform tested
+1. Remove `check_network_speed`, `markdown_reader`, and `understand-anything` shims from user/Codex/Cline bin directories.
+2. Remove `.venv` in project root.
+
+## Contribution
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
@@ -207,14 +156,3 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 - Never commit PATs or secrets.
 - Review installer behavior before running in shared environments.
-
-## Uninstall (Manual)
-
-1. Remove `check_network_speed` and `markdown_reader` shims from user/Codex/Cline bin directories.
-2. Remove `.venv` in project root.
-
-## GitHub Remote
-
-Intended repository:
-
-- `https://github.com/Suhadri/SSP-DevUtilities.git`

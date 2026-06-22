@@ -9,6 +9,7 @@
 - Command shims:
   - `check_network_speed`
   - `markdown_reader`
+  - `understand-anything`
 
 ## Where It Installs Command Shims
 
@@ -56,6 +57,8 @@ py installer\install.py
 ```bash
 check_network_speed --help
 markdown_reader
+understand-anything . --parse    # Parse current dir, start web UI at :3001
+understand-anything . --mcp      # MCP server for AI agents
 ```
 
 On Windows, the installer writes `.cmd` shims so the same commands are available from PowerShell after opening a new session.
