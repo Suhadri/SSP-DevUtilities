@@ -1,158 +1,188 @@
-# utility-hub
+# SSP DevUtilities — Swiss-Army Knife for AI-Assisted Development
 
-Repository: `https://github.com/Suhadri/SSP-DevUtilities.git`
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Node.js](https://img.shields.io/badge/Node.js-22.14-auto.svg)](tools/understand-anything)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20|%20Linux%20|%20Windows-lightgrey.svg)](#install)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![GitHub topics](https://img.shields.io/badge/Topics-dev--utilities%20%7C%20ai--coding--tools%20%7C%20mcp--server%20%7C%20codebase--graph-blue)](#)
 
-Cross-platform utility project for Codex/Cline users.
+<!-- GitHub repo topics (set via repo settings or API):
+  ssp-devutilities, dev-utilities, ai-coding-tools, mcp-server, codebase-knowledge-graph,
+  developer-tools, claude-code, cursor, cline, codex, network-monitor, markdown-reader,
+  code-graph, model-context-protocol
+-->
+
+**One command install. Zero config. CLI tools + MCP server + GUI — purpose-built for Codex, Cline, Claude Code, Cursor, and every AI coding agent.**
+
+```
+pip install ... wait, no. Just run ./install.sh and go.
+```
+
+---
+
+## Why SSP DevUtilities?
+
+AI coding agents (Codex, Cline, Claude Code, Cursor) are only as capable as the tools they can reach. Most setups require manually installing, configuring, and wiring up individual utilities — network monitors, document viewers, code analyzers, MCP servers. SSP DevUtilities bundles everything into a single, agent-friendly toolbelt:
+
+| Problem | Solution |
+|---------|----------|
+| Agent can't check network latency mid-session | `check_network_speed` — passive monitor or active speed test |
+| Agent needs to read/generate formatted docs | `markdown_reader` — GUI preview + DOCX/PDF export |
+| Agent can't see your codebase's full dependency graph | `understand-anything` — AST parser + interactive graph + MCP server |
+| Each tool needs its own install + config ritual | Single `./install.sh` — auto venv, PATH shims, Node.js bootstrap |
+
+**Supported OS:** macOS, Linux, Windows
+
+---
 
 ## Tools
 
-| Command | Description | Language |
-|---------|-------------|----------|
-| `check_network_speed` | Passive/active network speed monitor | Python |
-| `markdown_reader` | Lightweight GUI Markdown reader with DOCX/PDF export | Python |
-| `understand-anything` | Local codebase knowledge graph (parse + visualize + MCP) | Node.js/TypeScript |
+| Command | What It Does | Tech |
+|---------|-------------|------|
+| `check_network_speed` | Real-time passive network monitor + active speed test via speedtest-cli | Python |
+| `markdown_reader` | Lightweight GUI Markdown previewer with native menu bar, DOCX/PDF export | Python (tkinter) |
+| `understand-anything` | Parse TS/JS/Python/Rust/Go into interactive codebase knowledge graph + MCP server for AI agents | Node.js/TypeScript, React 19, Express 5, @xyflow/react |
 
-Supported OS: macOS, Linux, Windows
+---
 
-## Project Layout
+## Quick Install
 
-```text
-utility-hub/
-  installer/
-    install.py
-    README.md
-  tools/
-    network_speed_monitor.py
-    markdown_reader.py
-    understand_anything.py          # CLI wrapper (auto-installs Node.js)
-    understand-anything/
-      src/
-      package.json
-      README.md
-  requirements.txt
-  install.sh
-  install.ps1
-  .gitignore
-  README.md
-  CONTRIBUTING.md
-```
-
-## Prerequisites
-
-- Python 3.10+
-- `understand-anything` auto-installs Node.js if missing (no manual step needed)
-
-## Install
-
-### macOS/Linux
-
+### macOS / Linux
 ```bash
+git clone https://github.com/Suhadri/SSP-DevUtilities.git
+cd SSP-DevUtilities
 ./install.sh
-```
-
-Open a new terminal, then verify:
-
-```bash
+# Open new terminal, then:
 check_network_speed --help
-markdown_reader --help
-understand-anything --help
 ```
 
 ### Windows (PowerShell)
-
 ```powershell
+git clone https://github.com/Suhadri/SSP-DevUtilities.git
+cd SSP-DevUtilities
 .\install.ps1
-```
-
-Open a new PowerShell session, then verify:
-
-```powershell
+# Open new PowerShell, then:
 check_network_speed --help
-markdown_reader --help
-understand-anything --help
 ```
 
 ### Dry Run
-
 ```bash
 python3 installer/install.py --dry-run
 ```
 
-## What Installer Does
-
-- Creates project virtual environment (`.venv`)
-- Installs Python dependencies from `requirements.txt`
-- Registers command shims for all tools in user-accessible bin directories
-- Updates PATH bootstrap (best effort)
-- Removes legacy shims from earlier versions
+---
 
 ## Tool Usage
 
-### check_network_speed
-
-Passive network monitor with optional active speed-test mode.
-
+### check_network_speed — Network Monitor for AI Agents
 ```bash
-# Default long-running monitor (every 120s)
+# Long-running passive monitor (polls every 120s)
 check_network_speed
 
 # Quick one-shot check
 check_network_speed --interval-seconds 2 --samples 1
 
-# Active mode (generates traffic via speedtest-cli)
+# Active bandwidth test
 check_network_speed --mode active --samples 1
 
 # Wi-Fi only
 check_network_speed --network-source wifi
 ```
 
-### markdown_reader
-
-Lightweight GUI Markdown reader with DOCX/PDF export.
-
+### markdown_reader — GUI Document Viewer
 ```bash
 markdown_reader
 ```
+Features: native menu bar, in-window file open, rendered Markdown preview, export to DOCX/PDF.
 
-Features: native menu bar, in-window file open, formatted preview, local DOCX/PDF export.
-
-### understand-anything
-
-Parses TypeScript, JavaScript, Python, Rust, and Go projects into an interactive dependency graph. Starts a web dashboard at `http://localhost:3001`.
+### understand-anything — Codebase Knowledge Graph + MCP
+Parse TypeScript, JavaScript, Python, Rust, and Go projects into an interactive dependency graph. Starts a web dashboard at `http://localhost:3001`.
 
 ```bash
-# Parse and start web UI
+# Parse project and launch web UI
 understand-anything /path/to/project --parse
 
 # Custom port
 understand-anything /path/to/project --parse --port 4000
 
-# MCP server for AI agent integration (Claude Code, Cursor, Codex)
+# MCP server mode (for Claude Code, Cursor, Codex)
 understand-anything /path/to/project --mcp
 ```
 
-The first run auto-installs Node.js v22.14.0, installs npm dependencies, and builds the frontend automatically.
+First run **auto-installs Node.js v22.14.0**, npm dependencies, and builds the frontend — no manual steps.
 
-**MCP Tools** (available when using `--mcp`): `query`, `explain`, `list_nodes`, `list_edges`, `graph_summary`, `list_domains`
+**MCP Tools** (in `--mcp` mode): `query`, `explain`, `list_nodes`, `list_edges`, `graph_summary`, `list_domains`
 
-See `tools/understand-anything/README.md` for full documentation.
+---
 
-## Codex/Cline Integration Notes
+## AI Agent Integration
 
-- All commands are installed as direct shell commands for terminal-based execution.
-- Codex/Cline can run any command directly (e.g. "check my network speed", "analyze this project").
-- `understand-anything --mcp` provides MCP tools for deeper agent integration.
+SSP DevUtilities commands are installed as **direct shell commands** — your AI coding agent can run them immediately:
 
-## Uninstall (Manual)
+```
+Agent: "Check my network speed"
+  → check_network_speed
 
-1. Remove `check_network_speed`, `markdown_reader`, and `understand-anything` shims from user/Codex/Cline bin directories.
-2. Remove `.venv` in project root.
+Agent: "Analyze this project's structure"
+  → understand-anything /path/to/project --parse
 
-## Contribution
+Agent: "Read this markdown file"
+  → markdown_reader doc.md
+```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+For deeper integration, `understand-anything --mcp` exposes a full **Model Context Protocol** server that lets agents query symbols, trace dependencies, explain code regions, and navigate your codebase programmatically.
+
+---
+
+## Project Layout
+
+```
+utility-hub/
+├── installer/
+│   ├── install.py
+│   └── README.md
+├── tools/
+│   ├── network_speed_monitor.py
+│   ├── markdown_reader.py
+│   ├── understand_anything.py          # CLI wrapper (auto-installs Node.js)
+│   └── understand-anything/
+│       ├── src/
+│       ├── package.json
+│       └── README.md
+├── requirements.txt
+├── install.sh
+├── install.ps1
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
+```
+
+---
+
+## Topics
+
+[![dev-utilities](https://img.shields.io/badge/dev--utilities-181717?style=flat)](https://github.com/topics/dev-utilities)
+[![ai-coding-tools](https://img.shields.io/badge/ai--coding--tools-181717?style=flat)](https://github.com/topics/ai-coding-tools)
+[![mcp-server](https://img.shields.io/badge/mcp--server-181717?style=flat)](https://github.com/topics/mcp-server)
+[![codebase-knowledge-graph](https://img.shields.io/badge/codebase--knowledge--graph-181717?style=flat)](https://github.com/topics/codebase-knowledge-graph)
+[![developer-tools](https://img.shields.io/badge/developer--tools-181717?style=flat)](https://github.com/topics/developer-tools)
+[![claude-code](https://img.shields.io/badge/claude--code-181717?style=flat)](https://github.com/topics/claude-code)
+[![cursor](https://img.shields.io/badge/cursor-181717?style=flat)](https://github.com/topics/cursor)
+[![cline](https://img.shields.io/badge/cline-181717?style=flat)](https://github.com/topics/cline)
+[![codex](https://img.shields.io/badge/codex-181717?style=flat)](https://github.com/topics/codex)
+[![network-monitor](https://img.shields.io/badge/network--monitor-181717?style=flat)](https://github.com/topics/network-monitor)
+[![markdown-reader](https://img.shields.io/badge/markdown--reader-181717?style=flat)](https://github.com/topics/markdown-reader)
+[![model-context-protocol](https://img.shields.io/badge/model--context--protocol-181717?style=flat)](https://github.com/topics/model-context-protocol)
+
+## For Contributors
 
 ## Security
 
-- Never commit PATs or secrets.
-- Review installer behavior before running in shared environments.
+- Never commit PATs, tokens, or secrets
+- Review installer behavior before running in shared/CI environments
+- All tools run locally — no telemetry, no cloud dependencies
+
+## License
+
+MIT — see [LICENSE](LICENSE).
