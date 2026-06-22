@@ -1,0 +1,43 @@
+{
+  "name": "understand-anything",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local codebase intelligence tool",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && vite build --config vite.config.ts",
+    "dev": "tsx watch src/server/index.ts",
+    "cli": "tsx src/cli/index.ts",
+    "lint": "tsc --noEmit",
+    "frontend:dev": "vite --config vite.config.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@xyflow/react": "^12.6.0",
+    "commander": "^13.1.0",
+    "express": "^5.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "simple-git": "^3.36.0",
+    "tree-sitter-go": "^0.25.0",
+    "tree-sitter-javascript": "^0.25.0",
+    "tree-sitter-python": "^0.25.0",
+    "tree-sitter-rust": "^0.24.0",
+    "tree-sitter-typescript": "^0.23.2",
+    "ts-morph": "^25.0.1",
+    "web-tree-sitter": "^0.26.9",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.14.1",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2"
+  }
+}

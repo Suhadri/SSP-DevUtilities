@@ -1,0 +1,13 @@
+{
+  "ignorePatterns": ["build", ".next", "vendor"],
+  "extensions": [".ts", ".tsx", ".js", ".py", ".rs"],
+  "domains": [
+    { "pattern": "train|model|transformer|gpt|sample|bench", "domain": "ML Pipeline" },
+    { "pattern": "auth|login|register|session|token", "domain": "Authentication" },
+    { "pattern": ".*", "domain": "Core" }
+  ],
+  "entryPoints": [
+    { "path": "train.py", "function": "main" },
+    { "path": "src/main.ts", "function": "main" }
+  ]
+}

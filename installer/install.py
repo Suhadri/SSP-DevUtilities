@@ -15,6 +15,7 @@ VENV_DIR = PROJECT_ROOT / ".venv"
 COMMANDS = {
     "check_network_speed": TOOLS_DIR / "network_speed_monitor.py",
     "markdown_reader": TOOLS_DIR / "markdown_reader.py",
+    "understand-anything": TOOLS_DIR / "understand_anything.py",
 }
 
 # Remove previously-installed commands from earlier multi-tool iterations.
@@ -193,6 +194,8 @@ def main() -> int:
     print("  check_network_speed --network-source wifi --samples 2 --interval-seconds 2")
     print("  check_network_speed --mode active --samples 1 --interval-seconds 2")
     print("  markdown_reader")
+    print("  understand-anything . --parse")
+    print("  understand-anything /path/to/project --mcp")
 
     return 0
 
